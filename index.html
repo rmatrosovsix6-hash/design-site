@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Design | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --accent-color: #ffffff;
+            --text-secondary: #888888;
+            --border-color: #222222;
+            --spacing: 40px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 100px 0 60px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        /* Блок "О подходе" */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .about-text span {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        /* Сетка портфолио */
+        .portfolio-header {
+            padding: 60px 0 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .item:hover {
+            transform: translateY(-10px);
+            border-color: #ffffff;
+        }
+
+        .item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.5s ease;
+        }
+
+        .item:hover img {
+            filter: grayscale(0%);
+        }
+
+        .item-info {
+            padding: 25px;
+        }
+
+        .item-category {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Подвал */
+        footer {
+            padding: 100px 0;
+            text-align: center;
+            background: #000;
+        }
+
+        .cta-text {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--accent-color);
+            color: var(--bg-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #cccccc;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .about-section { grid-template-columns: 1fr; }
+            header { padding: 60px 0 40px; }
+            .item img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="subtitle">Personal Portfolio / 2026</div>
+            <h1>Digital Design & Visual Identity</h1>
+        </header>
+
+        <section class="about-section">
+            <div class="about-text">
+                Я фокусируюсь на создании <span>чистых и функциональных интерфейсов</span>. Мой подход исключает лишний визуальный шум, оставляя только то, что работает на пользователя и бизнес.
+            </div>
+            <div class="about-text" style="font-size: 1rem;">
+                Специализация: разработка айдентики, UI/UX для мобильных приложений (iOS/macOS) и проектирование логики Telegram-ботов.
+            </div>
+        </section>
+
+        <div class="portfolio-header">
+            <div class="subtitle">Works</div>
+        </div>
+
+        <div class="grid">
+            <div class="item">
+                <img src="work1.jpg" alt="Urban Brew">
+                <div class="item-info">
+                    <div class="item-category">Branding</div>
+                    <div class="item-title">Urban Brew Identity</div>
+                </div>
+            </div>
+            
+            <div class="item">
+                <img src="work2.jpg" alt="Axis UI">
+                <div class="item-info">
+                    <div class="item-category">UI/UX Design</div>
+                    <div class="item-title">Axis Productivity Tool</div>
+                </div>
+            </div>
+            
+            <div class="item">
+                <img src="work3.jpg" alt="Voult">
+                <div class="item-info">
+                    <div class="item-category">Apparel</div>
+                    <div class="item-title">VOULT Streetwear Brand</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="cta-text">Готовы начать проект?</div>
+        <a href="https://t.me/DigitalDesignRbRbot" class="btn-back">Вернуться в бота</a>
+    </footer>
+
+</body>
+</html>
